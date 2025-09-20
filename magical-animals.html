@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Magical Animals Adventure ✨</title>
+    <link id="theme-style" rel="stylesheet" href="fairy-tale.css">
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <h3>🎨 Choose Your Magic Theme!</h3>
+        <button onclick="switchTheme('fairy-tale.css')" class="theme-btn fairy-btn">🧚‍♀️ Fairy Tale</button>
+        <button onclick="switchTheme('galaxy.css')" class="theme-btn galaxy-btn">🌌 Galaxy Adventure</button>
+        <button onclick="switchTheme('rainbow-garden.css')" class="theme-btn rainbow-btn">🌈 Rainbow Garden</button>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <h1 class="magical-title">✨ Welcome to the Magical Animals Kingdom ✨</h1>
+        <p class="subtitle">Discover the most amazing creatures from around the world!</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content-container">
+        <!-- Animal Card 1 -->
+        <div class="animal-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1583512603806-077998240c7a?w=400&h=300&fit=crop" alt="Beautiful Unicorn" class="animal-photo">
+                <div class="magic-sparkle">✨</div>
+            </div>
+            <div class="card-content">
+                <h2 class="animal-name">🦄 Magical Unicorn</h2>
+                <p class="animal-description">
+                    Unicorns are the most magical creatures in the enchanted forest! 
+                    They have a spiraling horn that can heal any wound and their manes 
+                    shimmer with rainbow colors. Did you know that unicorns can only 
+                    be seen by those with pure hearts?
+                </p>
+                <div class="fun-fact">
+                    <span class="fact-label">🌟 Fun Fact:</span>
+                    <span>A unicorn's horn is called an "alicorn"!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animal Card 2 -->
+        <div class="animal-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=300&fit=crop" alt="Majestic Dragon" class="animal-photo">
+                <div class="magic-sparkle">🔥</div>
+            </div>
+            <div class="card-content">
+                <h2 class="animal-name">🐉 Friendly Dragon</h2>
+                <p class="animal-description">
+                    Not all dragons breathe fire! Some dragons are gentle guardians 
+                    of ancient treasures and wisdom. They love to collect shiny objects 
+                    and can live for thousands of years. This dragon loves to play 
+                    hide and seek in the clouds!
+                </p>
+                <div class="fun-fact">
+                    <span class="fact-label">🌟 Fun Fact:</span>
+                    <span>Dragons can speak 100 different languages!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animal Card 3 -->
+        <div class="animal-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=400&h=300&fit=crop" alt="Cute Kitten" class="animal-photo">
+                <div class="magic-sparkle">🌟</div>
+            </div>
+            <div class="card-content">
+                <h2 class="animal-name">😸 Mystic Cat</h2>
+                <p class="animal-description">
+                    These special cats have the power to see into other dimensions! 
+                    Their whiskers can sense magic in the air, and their purrs can 
+                    heal broken hearts. They love to nap in sunny spots and chase 
+                    invisible fairy dust particles!
+                </p>
+                <div class="fun-fact">
+                    <span class="fact-label">🌟 Fun Fact:</span>
+                    <span>Mystic cats have 9 magical lives!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Animal Card 4 -->
+        <div class="animal-card">
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop" alt="Beautiful Dog" class="animal-photo">
+                <div class="magic-sparkle">💫</div>
+            </div>
+            <div class="card-content">
+                <h2 class="animal-name">🐕 Crystal Puppy</h2>
+                <p class="animal-description">
+                    Crystal puppies are the most loyal companions in any magical realm! 
+                    Their fur sparkles like diamonds in the moonlight, and they can 
+                    teleport to their owner's side whenever they're needed. They love 
+                    playing fetch with shooting stars!
+                </p>
+                <div class="fun-fact">
+                    <span class="fact-label">🌟 Fun Fact:</span>
+                    <span>Their bark sounds like wind chimes!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Section -->
+        <div class="interactive-section">
+            <h2 class="section-title">🎭 Create Your Own Magic!</h2>
+            <p>Click the buttons below to see some CSS magic happen!</p>
+            
+            <div class="magic-buttons">
+                <button class="magic-btn" onclick="createStars()">✨ Make Stars</button>
+                <button class="magic-btn" onclick="addRainbow()">🌈 Add Rainbow</button>
+                <button class="magic-btn" onclick="floatHearts()">💕 Float Hearts</button>
+                <button class="magic-btn" onclick="clearMagic()">🧹 Clear Magic</button>
+            </div>
+            
+            <div id="magic-container" class="magic-container"></div>
+        </div>
+
+        <!-- Drawing Studio Section -->
+        <section class="drawing-section" aria-labelledby="drawing-title">
+            <h2 id="drawing-title" class="section-title">🖌️ Magical Drawing Studio</h2>
+            <p>Draw your own unicorns, dragons, rainbows, or anything you imagine! Then save your masterpiece.</p>
+
+            <div class="draw-toolbar" role="toolbar" aria-label="Drawing tools">
+                <div class="tool-group colors" aria-label="Colors">
+                    <button class="swatch" data-color="#1f1f1f" title="Black" style="--swatch:#1f1f1f"> </button>
+                    <button class="swatch" data-color="#ff477e" title="Pink" style="--swatch:#ff477e"> </button>
+                    <button class="swatch" data-color="#ffbf00" title="Gold" style="--swatch:#ffbf00"> </button>
+                    <button class="swatch" data-color="#00c2ff" title="Sky" style="--swatch:#00c2ff"> </button>
+                    <button class="swatch" data-color="#7dff7a" title="Mint" style="--swatch:#7dff7a"> </button>
+                    <button class="swatch" data-color="#7c4dff" title="Violet" style="--swatch:#7c4dff"> </button>
+                    <label class="color-picker" title="Choose any color">
+                        <input type="color" id="colorPicker" aria-label="Color picker" value="#ff69b4">
+                    </label>
+                </div>
+
+                <div class="tool-group brushes" aria-label="Brush type">
+                    <select id="brushSelect" aria-label="Brush">
+                        <option value="pencil">✏️ Pencil</option>
+                        <option value="marker">🖊️ Marker</option>
+                        <option value="paint">🖌️ Paintbrush</option>
+                        <option value="rainbow">🌈 Rainbow</option>
+                        <option value="glitter">✨ Glitter</option>
+                        <option value="line">📏 Straight Line</option>
+                        <option value="eraser">🧼 Eraser</option>
+                    </select>
+                    <label class="size-control">Size
+                        <input type="range" id="sizeRange" min="2" max="60" value="12">
+                    </label>
+                </div>
+
+                <div class="tool-group guides" aria-label="Guides">
+                    <label class="grid-toggle">
+                        <input type="checkbox" id="gridToggle" /> Grid
+                    </label>
+                    <label class="grid-size">Size
+                        <input type="number" id="gridSize" min="10" max="200" step="5" value="40" style="width:70px">
+                    </label>
+                    <label class="snap-angle">Snap angle
+                        <select id="snapAngle">
+                            <option value="0">Off</option>
+                            <option value="15">15°</option>
+                            <option value="30">30°</option>
+                            <option value="45">45°</option>
+                            <option value="90">90°</option>
+                        </select>
+                    </label>
+                    <label class="snap-grid">
+                        <input type="checkbox" id="snapGrid" /> Snap to grid
+                    </label>
+                </div>
+
+                <div class="tool-group stickers" aria-label="Stickers">
+                    <span class="sticker" data-sticker="🦄" title="Unicorn">🦄</span>
+                    <span class="sticker" data-sticker="🐉" title="Dragon">🐉</span>
+                    <span class="sticker" data-sticker="🌈" title="Rainbow">🌈</span>
+                    <span class="sticker" data-sticker="✨" title="Sparkle">✨</span>
+                    <span class="sticker" data-sticker="💕" title="Hearts">💕</span>
+                    <button id="stickerModeOff" class="tool-btn" title="Back to drawing">🖌️ Draw</button>
+                </div>
+
+                <div class="tool-group actions" aria-label="Actions">
+                    <button id="clearBtn" class="tool-btn">🧹 Clear</button>
+                    <button id="downloadBtn" class="tool-btn primary">💾 Download PNG</button>
+                </div>
+
+                <div class="tool-group learn-tools" aria-label="Learn to Draw">
+                    <input id="guidePrompt" type="text" placeholder="Type a guide: unicorn, dragon, cat, star, heart, rainbow, flower" style="min-width:280px" />
+                    <button id="showGuideBtn" class="tool-btn">👀 Show Guide</button>
+                    <button id="clearGuideBtn" class="tool-btn">🧽 Clear Guide</button>
+                    <label class="size-control">Dots
+                        <input type="range" id="dotSize" min="2" max="16" value="6">
+                    </label>
+                    <label class="size-control">Opacity
+                        <input type="range" id="guideOpacity" min="0.2" max="1" step="0.05" value="0.6">
+                    </label>
+                    <div id="hintPalette" class="hint-palette" aria-label="Color hints"></div>
+                </div>
+            </div>
+
+            <div class="canvas-wrap">
+                <div id="gridOverlay" class="grid-overlay" aria-hidden="true"></div>
+                <canvas id="guide-canvas" class="guide-canvas" width="900" height="600" aria-hidden="true"></canvas>
+                <canvas id="magic-canvas" width="900" height="600" aria-label="Drawing canvas"></canvas>
+            </div>
+        </section>
+
+        <!-- Learning Section -->
+        <div class="learning-section">
+            <h2 class="section-title">🎨 What is CSS Magic?</h2>
+            <div class="css-explanation">
+                <p>
+                    <strong>CSS</strong> stands for <strong>Cascading Style Sheets</strong>! 
+                    It's like a magic paintbrush for websites. Just like how you can 
+                    paint the same drawing with different colors and styles, CSS lets 
+                    us change how the same website looks!
+                </p>
+                <ul class="css-facts">
+                    <li>🎨 CSS controls colors, fonts, and layouts</li>
+                    <li>✨ It can make things move and animate</li>
+                    <li>🌈 One HTML page can have many different CSS "looks"</li>
+                    <li>🎭 It's like changing costumes for the same play!</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="magical-footer">
+        <p>✨ Made with magic and CSS! Switch themes above to see the transformation! ✨</p>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Theme switching function
+        function switchTheme(cssFile) {
+            document.getElementById('theme-style').href = cssFile;
+            
+            // Add a magical transition effect
+            document.body.style.opacity = '0.7';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 300);
+        }
+
+        // Magic effects functions
+        function createStars() {
+            const container = document.getElementById('magic-container');
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'magic-star';
+                star.innerHTML = '⭐';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        function addRainbow() {
+            const container = document.getElementById('magic-container');
+            const rainbow = document.createElement('div');
+            rainbow.className = 'magic-rainbow';
+            rainbow.innerHTML = '🌈';
+            container.appendChild(rainbow);
+        }
+
+        function floatHearts() {
+            const container = document.getElementById('magic-container');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'magic-heart';
+                heart.innerHTML = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function clearMagic() {
+            document.getElementById('magic-container').innerHTML = '';
+        }
+
+        // Add some automatic sparkles
+        setInterval(() => {
+            const sparkles = document.querySelectorAll('.magic-sparkle');
+            sparkles.forEach(sparkle => {
+                sparkle.style.animation = 'none';
+                setTimeout(() => {
+                    sparkle.style.animation = 'sparkle 2s ease-in-out infinite';
+                }, 10);
+            });
+        }, 3000);
+    </script>
+    <!-- Drawing logic -->
+    <script src="draw.js"></script>
+</body>
+</html>
